@@ -16,21 +16,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import com.moamap.app.core.designsystem.theme.MoaMapBlur
 import com.moamap.app.core.designsystem.theme.MoaMapPrimitiveColors
+import com.moamap.app.core.designsystem.theme.MoaMapShadow
 import com.moamap.app.core.designsystem.theme.MoaMapTheme
+import com.moamap.app.core.designsystem.theme.moaShadow
 import com.moamap.app.core.navigation.MainTab
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
@@ -67,7 +67,7 @@ fun MoaMapBottomBar(
                     state = hazeState,
                     style = HazeStyle(
                         tint = HazeTint(barColor),
-                        blurRadius = 10.dp,
+                        blurRadius = MoaMapBlur.Blur10,
                         // 시안에 없는 노이즈는 끈다.
                         noiseFactor = 0f,
                         fallbackTint = HazeTint(barColor),
@@ -116,7 +116,7 @@ private fun TabItem(
 }
 
 /**
- * 토큰 `shadow.semantic.floating`. 바가 비쳐 보이므로 그림자를 [shape] 바깥에만 남긴다.
+ * 바가 비쳐 보이므로 [MoaMapShadow.Floating] 을 [shape] 바깥에만 남긴다.
  * 안쪽까지 깔리면 바가 어두워진다.
  */
 private fun Modifier.floatingShadow(shape: Shape): Modifier = this
@@ -126,8 +126,7 @@ private fun Modifier.floatingShadow(shape: Shape): Modifier = this
             clipPath(inside, ClipOp.Difference) { this@onDrawWithContent.drawContent() }
         }
     }
-    .dropShadow(shape, Shadow(radius = 30.dp, color = Color(0x24232D37), offset = DpOffset(0.dp, 10.dp)))
-    .dropShadow(shape, Shadow(radius = 0.dp, color = Color(0x0A171817), spread = 1.dp))
+    .moaShadow(shape, MoaMapShadow.Floating)
 
 @Preview(showBackground = true, backgroundColor = 0xFFF7F7F7, widthDp = 393)
 @Composable
