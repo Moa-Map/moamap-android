@@ -4,113 +4,103 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
+/**
+ * 팔레트 원색. 값은 design-system 저장소 v3.0.0 `tokens/primitive/color.json`.
+ * 화면에서 직접 쓰지 않고 [MoaMapColors] 를 거친다.
+ */
 internal object MoaMapPrimitiveColors {
     val Black = Color(0xFF000000)
     val White = Color(0xFFFFFFFF)
-    val TransparentBlack = Color(0xBF000000)
 
-    val Gray50 = Color(0xFFECEDED)
-    val Gray100 = Color(0xFFC5C7C7)
-    val Gray200 = Color(0xFFA9ABAC)
-    val Gray300 = Color(0xFF828586)
-    val Gray400 = Color(0xFF696D6F)
-    val Gray500 = Color(0xFF4A4F52)
-    val Gray600 = Color(0xFF3E4244)
-    val Gray700 = Color(0xFF303435)
-    val Gray800 = Color(0xFF252829)
-    val Gray900 = Color(0xFF1D1F20)
+    /** 흰색 40%. */
+    val White40 = Color(0x66FFFFFF)
 
-    val Yellow50 = Color(0xFFFFFAEA)
-    val Yellow100 = Color(0xFFFFEEBF)
-    val Yellow200 = Color(0xFFFFE6A0)
-    val Yellow300 = Color(0xFFFFDA75)
-    val Yellow400 = Color(0xFFFFD35A)
-    val Yellow500 = Color(0xFFFFC831)
-    val Yellow600 = Color(0xFFE8B62D)
-    val Yellow700 = Color(0xFFB58E23)
-    val Yellow800 = Color(0xFF8C6E1B)
-    val Yellow900 = Color(0xFF6B5415)
+    // 무채색 램프. 토큰 이름이 primary 라 그대로 따른다(파랑 아님).
+    val Primary950 = Color(0xFF0C0D0D)
+    val Primary900 = Color(0xFF181A1B)
+    val Primary850 = Color(0xFF242628)
+    val Primary800 = Color(0xFF303336)
+    val Primary750 = Color(0xFF3D4043)
+    val Primary700 = Color(0xFF494D50)
+    val Primary650 = Color(0xFF55595E)
+    val Primary550 = Color(0xFF6D7378)
+    val Primary450 = Color(0xFF878C92)
+    val Primary350 = Color(0xFFA1A6AA)
+    val Primary250 = Color(0xFFBCBFC2)
+    val Primary150 = Color(0xFFD7D9DB)
+    val Primary100 = Color(0xFFE4E5E7)
+    val Primary50 = Color(0xFFF2F2F3)
 
-    val Blue50 = Color(0xFFE6F6FF)
-    val Blue100 = Color(0xFFB3E4FD)
-    val Blue200 = Color(0xFF8ED7FD)
-    val Blue300 = Color(0xFF5AC5FC)
-    val Blue400 = Color(0xFF3AB9FB)
-    val Blue500 = Color(0xFF09A8FA)
-    val Blue600 = Color(0xFF0899E4)
-    val Blue700 = Color(0xFF0677B2)
-    val Blue800 = Color(0xFF055C8A)
-    val Blue900 = Color(0xFF044769)
+    val CoralPink = Color(0xFFFFDAD7)
+    val IceBlue = Color(0xFFD5F6F5)
+    val Lemon = Color(0xFFFFF5C4)
+    val MistBlue = Color(0xFFDCEBFF)
+    val Lavender = Color(0xFFEDDEFA)
+    val Peach = Color(0xFFFFE3CA)
+    val Lime = Color(0xFFEFF7BE)
+    val Mint = Color(0xFFD6F3DF)
 
-    val TextNormal = Color(0xFF151617)
-    val BackgroundSecondary = Color(0xFFF7F9FA)
-    val StatusAlert = Color(0xFFFB1921)
-    val StatusCaution = Color(0xFFFC912F)
-    val StatusPositive = Color(0xFF1E9E6A)
-    val LineNormal = Color(0xFFD5DBDB)
+    val BackgroundPrimary = Color(0xFFF7F7F7)
+    val BackgroundSecondary = Color(0xFFEBEDF0)
 
-    // 혼잡도 램프. 지도 폴리곤 위에서 4단계가 균일한 무게로 읽히도록 명도를
-    // 38~50% 대에 모아둔 별도 세트다. Status* 토큰과 목적이 달라 공유하지 않는다.
-    // 여유는 베이스맵 녹지(hue 90~130)와 갈라지도록 청록 대역에 둔다.
-    val CongestionRelaxed = Color(0xFF10B39A)
-    val CongestionNormal = Color(0xFFE0A21A)
-    val CongestionSlightlyBusy = Color(0xFFEA6A17)
-    val CongestionBusy = Color(0xFFD01620)
+    /** 검정 20%. */
+    val BackgroundDim = Color(0x33000000)
+
+    val StatusError = Color(0xFFF33326)
+    val StatusCaution = Color(0xFFFA9538)
+    val StatusSuccess = Color(0xFF3DC061)
 }
 
+/** 의미 색. 값은 design-system 저장소 v3.0.0 `tokens/semantic/color.json`. */
 @Immutable
 data class MoaMapColors(
-    val primary: Color,
-    val secondary: Color,
     val textNormal: Color,
     val textAlternative: Color,
     val textAssistive: Color,
     val textDisable: Color,
     val textWhite: Color,
-    /** 시안 `Background/Primary`. 탐색·모음·공식지도·로그인 등 파란 바탕 화면. 스플래시는 따로 그라데이션이다. */
     val backgroundPrimary: Color,
     val backgroundSecondary: Color,
-    val statusAlert: Color,
+    val backgroundDim: Color,
+    /** 화면 위에 떠 있는 바의 바탕. 비치는 색이라 뒤를 흐려서 함께 쓴다. */
+    val backgroundFloating: Color,
+    val statusError: Color,
     val statusCaution: Color,
-    val statusPositive: Color,
+    val statusSuccess: Color,
     val lineNormal: Color,
     val lineAlternative: Color,
 )
 
+/** 다크 테마는 없다. */
 internal val MoaMapLightColors = MoaMapColors(
-    primary = MoaMapPrimitiveColors.Blue500,
-    secondary = MoaMapPrimitiveColors.Yellow500,
-    textNormal = MoaMapPrimitiveColors.TextNormal,
-    textAlternative = MoaMapPrimitiveColors.Gray500,
-    textAssistive = MoaMapPrimitiveColors.Gray300,
-    textDisable = MoaMapPrimitiveColors.Gray100,
+    textNormal = MoaMapPrimitiveColors.Primary950,
+    textAlternative = MoaMapPrimitiveColors.Primary750,
+    textAssistive = MoaMapPrimitiveColors.Primary550,
+    textDisable = MoaMapPrimitiveColors.Primary250,
     textWhite = MoaMapPrimitiveColors.White,
-    backgroundPrimary = MoaMapPrimitiveColors.Blue50,
+    backgroundPrimary = MoaMapPrimitiveColors.BackgroundPrimary,
     backgroundSecondary = MoaMapPrimitiveColors.BackgroundSecondary,
-    statusAlert = MoaMapPrimitiveColors.StatusAlert,
+    backgroundDim = MoaMapPrimitiveColors.BackgroundDim,
+    backgroundFloating = MoaMapPrimitiveColors.White40,
+    statusError = MoaMapPrimitiveColors.StatusError,
     statusCaution = MoaMapPrimitiveColors.StatusCaution,
-    statusPositive = MoaMapPrimitiveColors.StatusPositive,
-    lineNormal = MoaMapPrimitiveColors.LineNormal,
-    lineAlternative = MoaMapPrimitiveColors.Gray50,
+    statusSuccess = MoaMapPrimitiveColors.StatusSuccess,
+    lineNormal = MoaMapPrimitiveColors.Primary50,
+    lineAlternative = MoaMapPrimitiveColors.Primary100,
 )
 
+/** Material 부품을 그대로 쓸 때 기본 보라색이 나오지 않게 새 색을 물린다. */
 internal val MoaMapMaterialColorScheme = lightColorScheme(
-    primary = MoaMapPrimitiveColors.Blue500,
-    onPrimary = MoaMapPrimitiveColors.White,
-    primaryContainer = MoaMapPrimitiveColors.Blue50,
-    onPrimaryContainer = MoaMapPrimitiveColors.Blue900,
-    secondary = MoaMapPrimitiveColors.Yellow500,
-    onSecondary = MoaMapPrimitiveColors.TextNormal,
-    secondaryContainer = MoaMapPrimitiveColors.Yellow50,
-    onSecondaryContainer = MoaMapPrimitiveColors.Yellow900,
-    background = MoaMapPrimitiveColors.White,
-    onBackground = MoaMapPrimitiveColors.TextNormal,
-    surface = MoaMapPrimitiveColors.White,
-    onSurface = MoaMapPrimitiveColors.TextNormal,
-    surfaceVariant = MoaMapPrimitiveColors.BackgroundSecondary,
-    onSurfaceVariant = MoaMapPrimitiveColors.Gray500,
-    error = MoaMapPrimitiveColors.StatusAlert,
-    onError = MoaMapPrimitiveColors.White,
-    outline = MoaMapPrimitiveColors.LineNormal,
-    outlineVariant = MoaMapPrimitiveColors.Gray50,
+    primary = MoaMapLightColors.textNormal,
+    onPrimary = MoaMapLightColors.textWhite,
+    background = MoaMapLightColors.backgroundPrimary,
+    onBackground = MoaMapLightColors.textNormal,
+    surface = MoaMapLightColors.backgroundPrimary,
+    onSurface = MoaMapLightColors.textNormal,
+    surfaceVariant = MoaMapLightColors.backgroundSecondary,
+    onSurfaceVariant = MoaMapLightColors.textAlternative,
+    error = MoaMapLightColors.statusError,
+    onError = MoaMapLightColors.textWhite,
+    outline = MoaMapLightColors.lineAlternative,
+    outlineVariant = MoaMapLightColors.lineNormal,
 )

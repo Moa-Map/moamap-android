@@ -19,6 +19,9 @@ import javax.inject.Inject
 
 private const val TAG = "SplashVM"
 
+/** 「로그아웃」을 눌렀는데 세션을 지우지 못했을 때의 안내. 화면에 머문다. 로그인 화면도 같이 쓴다. */
+internal const val TERMS_CHECK_LOGOUT_FAILED_MESSAGE = "로그아웃하지 못했어요. 잠시 후 다시 시도해 주세요."
+
 /** 스플래시 다음에 갈 곳. */
 enum class SplashDestination {
     /** 아직 판단 중이거나 약관 동의 확인에 실패했다. 스플래시를 계속 보여준다. */

@@ -28,12 +28,7 @@ object MoaMapTheme {
         get() = LocalMoaMapTypography.current
 }
 
-/**
- * 아무것도 그리지 않는 누름 효과.
- *
- * 누를 때 회색이 번지는 기본 리플을 앱 전체에서 쓰지 않는다. 텍스트 정렬 버튼처럼 배경이
- * 없는 요소에 네모난 회색이 떠서 시안과 어긋나 보였다.
- */
+/** 아무것도 그리지 않는 누름 효과. 누를 때 회색이 번지는 기본 리플을 앱 전체에서 쓰지 않는다. */
 private object NoIndication : IndicationNodeFactory {
     override fun create(interactionSource: InteractionSource): DelegatableNode =
         object : Modifier.Node() {}
@@ -52,10 +47,7 @@ fun MoaMapTheme(
         LocalMoaMapColors provides MoaMapLightColors,
         LocalMoaMapTypography provides MoaMapTypographyTokens,
     ) {
-        MaterialTheme(
-            colorScheme = MoaMapMaterialColorScheme,
-            typography = MoaMapMaterialTypography,
-        ) {
+        MaterialTheme(colorScheme = MoaMapMaterialColorScheme) {
             // MaterialTheme 이 리플을 깔기 때문에 그 안쪽에서 덮어써야 한다.
             // LocalIndication 은 Modifier.clickable 이, LocalRippleConfiguration 은
             // Button·Card 같은 Material 컴포넌트가 본다. 둘 다 꺼야 앱 전체에서 사라진다.
