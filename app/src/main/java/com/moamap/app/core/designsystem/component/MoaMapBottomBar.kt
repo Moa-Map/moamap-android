@@ -15,27 +15,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.addOutline
-import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.moamap.app.core.designsystem.theme.MoaMapBlur
+import com.moamap.app.core.designsystem.a11y.a11yLabel
 import com.moamap.app.core.designsystem.theme.MoaMapPrimitiveColors
-import com.moamap.app.core.designsystem.theme.MoaMapShadow
 import com.moamap.app.core.designsystem.theme.MoaMapTheme
-import com.moamap.app.core.designsystem.theme.moaShadow
 import com.moamap.app.core.navigation.MainTab
 import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.HazeStyle
-import dev.chrisbanes.haze.HazeTint
-import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.rememberHazeState
 
 private val BarShape = CircleShape
@@ -52,7 +41,6 @@ fun MoaMapBottomBar(
     hazeState: HazeState,
     modifier: Modifier = Modifier,
 ) {
-    val barColor = MoaMapTheme.colors.backgroundFloating
     Box(modifier) {
         Box(
             Modifier
@@ -62,20 +50,7 @@ fun MoaMapBottomBar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(BarShape)
-                .hazeEffect(
-                    state = hazeState,
-                    style = HazeStyle(
-                        tint = HazeTint(barColor),
-                        blurRadius = MoaMapBlur.Blur10,
-                        // 시안에 없는 노이즈는 끈다.
-                        noiseFactor = 0f,
-                        fallbackTint = HazeTint(barColor),
-                    ),
-                ) {
-                    // Haze 는 안드로이드 12 미만에서 흐림을 끈다. 그러면 밑의 글자가 아이콘과 겹쳐 보인다.
-                    blurEnabled = true
-                }
+                .floatingBlur(hazeState, BarShape)
                 .padding(4.dp)
                 .selectableGroup(),
         ) {
@@ -103,30 +78,18 @@ private fun TabItem(
             .height(48.dp)
             .clip(BarShape)
             .background(if (selected) MoaMapPrimitiveColors.Primary950 else Color.Transparent)
-            .selectable(selected = selected, role = Role.Tab, onClick = onClick),
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+            .a11yLabel(tab.title),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             painter = painterResource(tab.iconRes),
-            contentDescription = tab.title,
+            contentDescription = null,
             modifier = Modifier.size(24.dp),
             tint = if (selected) MoaMapTheme.colors.textWhite else MoaMapTheme.colors.textNormal,
         )
     }
 }
-
-/**
- * 바가 비쳐 보이므로 [MoaMapShadow.Floating] 을 [shape] 바깥에만 남긴다.
- * 안쪽까지 깔리면 바가 어두워진다.
- */
-private fun Modifier.floatingShadow(shape: Shape): Modifier = this
-    .drawWithCache {
-        val inside = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
-        onDrawWithContent {
-            clipPath(inside, ClipOp.Difference) { this@onDrawWithContent.drawContent() }
-        }
-    }
-    .moaShadow(shape, MoaMapShadow.Floating)
 
 @Preview(showBackground = true, backgroundColor = 0xFFF7F7F7, widthDp = 393)
 @Composable
