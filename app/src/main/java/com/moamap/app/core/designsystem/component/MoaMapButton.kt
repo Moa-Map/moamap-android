@@ -24,6 +24,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.moamap.app.R
+import com.moamap.app.core.designsystem.a11y.a11yVisibleText
 import com.moamap.app.core.designsystem.theme.MoaMapPrimitiveColors
 import com.moamap.app.core.designsystem.theme.MoaMapShadow
 import com.moamap.app.core.designsystem.theme.MoaMapTheme
@@ -71,6 +72,7 @@ fun MoaMapButton(
                 shape = CircleShape,
             )
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .a11yVisibleText(text)
             // 글자 크기를 키운 사용자에게서 글자가 잘리지 않도록 최소 높이로 둔다.
             .heightIn(min = size.height)
             .padding(horizontal = size.horizontalPadding),

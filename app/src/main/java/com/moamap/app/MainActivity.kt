@@ -7,7 +7,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.moamap.app.core.designsystem.theme.MoaMapTheme
-import com.moamap.app.core.navigation.MainTabScreen
+import com.moamap.app.core.navigation.MoaMapApp
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -23,7 +23,7 @@ class MainActivity : ComponentActivity() {
         )
         setContent {
             MoaMapTheme {
-                MainTabScreen()
+                MoaMapApp()
             }
         }
     }
