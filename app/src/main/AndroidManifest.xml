@@ -6,7 +6,6 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.CAMERA" />
 
     <!--
       사진은 시스템 사진 선택기로 고른다. 사진 첨부만 하는 앱은 Google Play 정책상
@@ -31,16 +30,6 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MoaMap">
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.fileprovider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/profile_image_paths" />
-        </provider>
-
         <!--
           windowSoftInputMode 를 지정하지 않으면 시스템이 pan 을 골라 창을 통째로 밀어 올린다.
           그러면 Compose 의 imePadding 과 보정이 겹쳐서, 화면 아래쪽 입력창에 포커스할 때만
@@ -57,18 +46,6 @@
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-
-            <!--
-              인스타그램·네이버 지도·카카오맵·구글 지도의 공유가 모두 이 필터 하나로 들어온다.
-              네 앱 모두 전용 스킴 없이 링크를 text/plain 으로 보낸다.
-            -->
-            <intent-filter>
-                <action android:name="android.intent.action.SEND" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-
-                <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
 

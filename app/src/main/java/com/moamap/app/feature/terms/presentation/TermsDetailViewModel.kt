@@ -6,7 +6,6 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.moamap.app.core.common.toUserMessage
-import com.moamap.app.core.navigation.MoaMapRoute
 import com.moamap.app.feature.terms.domain.model.TermsDetail
 import com.moamap.app.feature.terms.domain.repository.TermsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -18,6 +17,9 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 private const val TAG = "TermsDetailVM"
+
+/** 약관 번호를 넘겨받는 내비게이션 인자 이름. 화면을 잇는 쪽에서 같은 이름으로 넣는다. */
+internal const val TERMS_DETAIL_ARG_TERM_ID = "termId"
 
 /** 약관 전문. 읽기 전에는 [terms] 가 비어 있어 상단 바 제목도 비어 있다. */
 @Immutable
@@ -34,7 +36,7 @@ class TermsDetailViewModel @Inject constructor(
     private val termsRepository: TermsRepository,
 ) : ViewModel() {
 
-    private val termId: Long = checkNotNull(savedStateHandle[MoaMapRoute.TermsDetail.ARG_TERM_ID])
+    private val termId: Long = checkNotNull(savedStateHandle[TERMS_DETAIL_ARG_TERM_ID])
 
     private val _uiState = MutableStateFlow(TermsDetailUiState())
     val uiState: StateFlow<TermsDetailUiState> = _uiState.asStateFlow()
