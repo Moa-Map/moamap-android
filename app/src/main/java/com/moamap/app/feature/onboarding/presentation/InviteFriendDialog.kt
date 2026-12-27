@@ -48,7 +48,9 @@ import com.moamap.app.core.designsystem.a11y.a11yLabel
 import com.moamap.app.core.designsystem.a11y.a11yVisibleText
 import com.moamap.app.core.designsystem.theme.MoaMapPrimitiveColors
 import com.moamap.app.core.designsystem.theme.MoaMapRadius
+import com.moamap.app.core.designsystem.theme.MoaMapShadow
 import com.moamap.app.core.designsystem.theme.MoaMapTheme
+import com.moamap.app.core.designsystem.theme.moaShadow
 
 /**
  * 지도를 만든 뒤 뜨는 친구 초대 팝업. 별도 창이라 떠 있는 동안 뒤 화면은 낭독기에 잡히지 않는다.
@@ -129,6 +131,7 @@ private fun InviteFriendCard(onDismiss: () -> Unit, modifier: Modifier = Modifie
             containerColor = MoaMapPrimitiveColors.Black,
             contentColor = MoaMapTheme.colors.textWhite,
             onClick = {},
+            modifier = Modifier.moaShadow(CircleShape, MoaMapShadow.Button),
         )
         DialogButton(
             text = "나중에 할게요",
@@ -146,7 +149,7 @@ private fun InviteLinkRow() {
             .fillMaxWidth()
             .border(1.dp, MoaMapTheme.colors.lineAlternative, RoundedCornerShape(MoaMapRadius.Radius12))
             .heightIn(min = 50.dp)
-            .padding(start = 12.dp),
+            .padding(start = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -159,7 +162,7 @@ private fun InviteLinkRow() {
             text = OnboardingSamples.INVITE_LINK,
             modifier = Modifier
                 .weight(1f)
-                .padding(start = 8.dp),
+                .padding(start = 9.dp),
             style = MoaMapTheme.typography.body4,
             color = MoaMapTheme.colors.textAssistive,
             maxLines = 1,
@@ -170,14 +173,15 @@ private fun InviteLinkRow() {
                 .clickable(role = Role.Button, onClick = {})
                 .a11yLabel(A11yLabels.copyInviteLink)
                 .heightIn(min = 48.dp)
-                .padding(horizontal = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                // 아이콘 파일의 안쪽 여백 2 를 뺀 값이다. 보이는 간격은 시안처럼 글자와 4, 칸 오른쪽 끝과 21 이다.
+                .padding(start = 12.dp, end = 21.dp),
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_duplicate),
                 contentDescription = null,
-                modifier = Modifier.size(16.dp),
+                modifier = Modifier.size(20.dp),
                 tint = MoaMapTheme.colors.textNormal,
             )
             Text(
@@ -191,9 +195,15 @@ private fun InviteLinkRow() {
 
 /** 팝업에만 있는 높이 48 버튼. 공용 버튼에는 이 크기가 없다. */
 @Composable
-private fun DialogButton(text: String, containerColor: Color, contentColor: Color, onClick: () -> Unit) {
+private fun DialogButton(
+    text: String,
+    containerColor: Color,
+    contentColor: Color,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .background(containerColor, CircleShape)
             .clickable(role = Role.Button, onClick = onClick)

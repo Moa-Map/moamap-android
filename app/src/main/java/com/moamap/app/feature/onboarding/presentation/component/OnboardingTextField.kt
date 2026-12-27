@@ -96,13 +96,14 @@ internal fun OnboardingTextField(
                     .size(48.dp)
                     .clickable(role = Role.Button, onClick = { onValueChange("") })
                     .a11yLabel(A11yLabels.clearText)
-                    .padding(end = 16.dp),
+                    .padding(end = 14.dp),
                 contentAlignment = Alignment.CenterEnd,
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_cancle),
                     contentDescription = null,
-                    modifier = Modifier.size(20.dp),
+                    // 아이콘 파일의 안쪽 여백이 시안보다 넓다. 24 로 그려야 보이는 원이 시안처럼 16 이 된다.
+                    modifier = Modifier.size(24.dp),
                     tint = MoaMapPrimitiveColors.Primary550,
                 )
             }

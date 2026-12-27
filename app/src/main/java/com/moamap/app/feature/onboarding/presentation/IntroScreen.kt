@@ -71,12 +71,12 @@ internal fun IntroScreen(
                         .statusBarsPadding(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    // 시안의 위 여백 208 에서 상태 바 자리를 뺀 만큼과 아래 여백 109 의 비율.
+                    // 시안의 위 여백 208 에서 상태 바 자리를 뺀 만큼과 아래 여백 100 의 비율.
                     Spacer(Modifier.weight(160f))
                     Image(
                         painter = painterResource(R.drawable.cat_intro),
                         contentDescription = null,
-                        modifier = Modifier.size(width = 306.dp, height = 204.dp),
+                        modifier = Modifier.size(width = 300.dp, height = 213.dp),
                     )
                     Spacer(Modifier.height(14.dp))
                     Image(
@@ -84,7 +84,7 @@ internal fun IntroScreen(
                         contentDescription = null,
                         modifier = Modifier.size(width = 200.dp, height = 56.dp),
                     )
-                    Spacer(Modifier.weight(109f))
+                    Spacer(Modifier.weight(100f))
                 }
             }
             Column(

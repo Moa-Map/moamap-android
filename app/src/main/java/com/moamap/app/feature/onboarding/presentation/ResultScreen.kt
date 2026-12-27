@@ -110,9 +110,12 @@ private fun PreparedCard() {
             style = MoaMapTheme.typography.body3,
             color = MoaMapTheme.colors.textAssistive,
         )
-        PreparedRow(R.drawable.ic_tab_map, "첫 지도 이름", OnboardingSamples.RESULT_MAP_NAME)
-        PreparedRow(R.drawable.ic_friends, "함께할 사람", OnboardingSamples.RESULT_COMPANION)
-        PreparedRow(R.drawable.ic_ping, "처음 담을 장소", OnboardingSamples.RESULT_PLACES)
+        // 줄끼리는 간격 없이 붙는다. 카드의 간격 4 가 줄 사이에 들어가지 않게 묶는다.
+        Column {
+            PreparedRow(R.drawable.ic_tab_map, "첫 지도 이름", OnboardingSamples.RESULT_MAP_NAME)
+            PreparedRow(R.drawable.ic_friends, "함께할 사람", OnboardingSamples.RESULT_COMPANION)
+            PreparedRow(R.drawable.ic_ping, "처음 담을 장소", OnboardingSamples.RESULT_PLACES)
+        }
     }
 }
 
